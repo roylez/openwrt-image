@@ -40,7 +40,7 @@ jobs:
         with:
           repository: "jerrykuku/luci-theme-argon"
           # latest: true
-          tag: v2.3.2
+          tag: v3.2.0
           fileName: "*.?pk"
           out-file-path: "packages"
 
