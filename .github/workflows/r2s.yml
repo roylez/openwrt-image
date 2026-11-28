@@ -24,13 +24,13 @@ jobs:
 
       - name: Get variables
         run: |
-          build_date=$(date +'%Y-%m-%d')
-          echo "date=$build_date" >> $GITHUB_ENV
+          build_datetime=$(date +'%Y%m%d%H%M')
+          echo "datetime=$build_datetime" >> $GITHUB_ENV
           # the running image's own build date, read by the upgrade script
           # to decide "up to date". Kept in /etc (not /root/bin) so config
           # backups can never restore a stale date over a newer image.
           # YYYYMMDD, matching the date in release asset filenames.
-          printf '%s\n' "${build_date//-/}" > files/etc/build-date
+          printf '%s\n' "${build_datetime}" > files/etc/build-date
 
           PACKAGES="$(cat packages.list |tr '\n' ' ')"
           echo "packages=$PACKAGES" >> $GITHUB_ENV
@@ -56,7 +56,7 @@ jobs:
         run: |
           sudo chmod -R a+rw bin
           for f in bin/targets/*/*/*.img.gz; do
-            mv "$f" "$(echo "$f" | sed "s/-rockchip/-${date//-/}-rockchip/")"
+            mv "$f" "$(echo "$f" | sed "s/-rockchip/-${datetime}-rockchip/")"
           done
 
       - name: Release
