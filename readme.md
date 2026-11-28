@@ -28,6 +28,8 @@ Currently images for the following devices are supported:
 
   ```
   opkg install losetup resize2fs
+  # or apk
+  apk add losetup resize2fs
   losesetup /dev/sda
   fsck.ext4 -f /dev/sda1
   resize2fs /dev/sda1
