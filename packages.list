@@ -33,6 +33,7 @@ luci-app-openvpn
 luci-app-sqm
 luci-app-statistics
 luci-app-watchcat
+luci-app-wol
 luci-lib-ipkg
 luci-mod-rpc
 luci-ssl
